@@ -11,6 +11,11 @@ Open `index.html` in a modern browser. The game has no build step, package insta
 
 For local development, you can also serve the repository root with any static file server.
 
+## Player guides and roadmap
+
+- [Gameplay Guide](docs/GAMEPLAY.md) — controls, puzzle walkthrough, sector overview, and how to complete the game.
+- [Development Roadmap](docs/ROADMAP.md) — v0.3.0 priorities, QA sequence, and definition of done.
+
 ## Controls
 
 | Input | Action |
