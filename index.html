@@ -37,7 +37,7 @@ const LEVELS=[
 let level=0,player={x:2,y:10},echo=null,path=[],recording=false,playing=false,playIndex=0,lastEchoTick=0,started=false,cleared=false,moveLock=0,sessionStart=0,elapsed=0,raf=0,soundOn=true,audio=null,ambienceTimer=null,particles=[],storyOpen=false;
 const L=()=>LEVELS[level],eq=(a,b)=>!!a&&!!b&&a[0]===b[0],plate=()=>L().plate,exit=()=>L().exit;
 function wall(x,y){if(x<0||x>=C||y<0||y>=R)return true;return L().walls.some(([wx,wy,ww,wh])=>x>=wx&&x<wx+ww&&y>=wy&&y<wy+wh);}
-function save(){try{localStorage.setItem(STORE,JSON.stringify({version:2,unlocked:Math.max(level,Number(loadSave()?.unlocked)||0),bestTime:loadSave()?.bestTime||null}));$('saveBadge').textContent='SAVE · STORED';}catch{$('saveBadge').textContent='SAVE · SESSION ONLY';}}
+function save(){try{const previous=loadSave()||{};localStorage.setItem(STORE,JSON.stringify({version:2,unlocked:Math.max(Math.min(LEVELS.length-1,level+1),Number(previous.unlocked)||0),bestTime:previous.bestTime||null}));$('saveBadge').textContent='SAVE · STORED';}catch{$('saveBadge').textContent='SAVE · SESSION ONLY';}}
 function loadSave(){try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch{return null}}
 function unlockCount(){const s=loadSave();return Math.max(0,Math.min(LEVELS.length-1,Number(s?.unlocked)||0))}
 function updateTimer(){elapsed=(performance.now()-sessionStart)/1000;$('timer').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');}
